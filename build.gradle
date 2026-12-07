@@ -1,8 +1,11 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+}
 
 android {
     namespace 'com.studyroom.app'
     compileSdk 35
+
     defaultConfig {
         applicationId 'com.studyroom.app'
         minSdk 23
