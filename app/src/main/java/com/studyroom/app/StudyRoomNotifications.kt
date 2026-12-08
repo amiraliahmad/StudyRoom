@@ -35,6 +35,16 @@ object StudyRoomNotifications {
             )
         }
     }
+
+    fun cancel(context: Context) {
+        val alarm = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        hours.forEach { hour ->
+            val intent = Intent(context, ReminderReceiver::class.java)
+            val pending = PendingIntent.getBroadcast(context, hour, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            alarm.cancel(pending)
+        }
+    }
 }
 
 class ReminderReceiver : BroadcastReceiver() {
