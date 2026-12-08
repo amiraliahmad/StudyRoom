@@ -98,6 +98,7 @@ class MainActivity : Activity() {
     }
 
     inner class NativeBridge {
+        @JavascriptInterface fun setReminders(enabled: Boolean) { runOnUiThread { if (enabled) StudyRoomNotifications.schedule(this@MainActivity) else StudyRoomNotifications.cancel(this@MainActivity) } }
         @JavascriptInterface fun keepScreenOn(enabled: Boolean) {
             runOnUiThread {
                 if (enabled) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
